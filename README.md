@@ -15,7 +15,7 @@ It was tested with YOLOv8n. Other detection models should work if they are expor
 
 ## Build
 
-You need CMake 3.18, CUDA, TensorRT 10 and the GStreamer development packages. On Jetson, that means an Orin with JetPack 6. The original Jetson Nano is not supported, because its last JetPack has an older TensorRT without the API used here.
+The full build is for Linux only. You need CMake 3.18, CUDA, TensorRT 10 and the GStreamer development packages. On Jetson, that means an Orin with JetPack 6. The original Jetson Nano is not supported, because its last JetPack has an older TensorRT without the API used here.
 
 ```bash
 cmake -B build
@@ -23,10 +23,12 @@ cmake --build build -j4
 ctest --test-dir build
 ```
 
-Without a GPU or camera libraries, you can still build and test the rest:
+Without a GPU or camera libraries, you can still build and test the image resizing, box filtering and timing code. This does not build the detection program. It also works on Windows with Visual Studio:
 
 ```bash
 cmake -B build -DEDGE_WITH_TENSORRT=OFF -DEDGE_WITH_GSTREAMER=OFF
+cmake --build build --config Release -j4
+ctest --test-dir build -C Release
 ```
 
 ## Run
